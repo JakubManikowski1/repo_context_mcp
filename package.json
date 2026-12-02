@@ -91,5 +91,9 @@
   "homepage": "https://github.com/JakubManikowski1/repo_context_mcp#readme",
   "bugs": {
     "url": "https://github.com/JakubManikowski1/repo_context_mcp/issues"
+  },
+  "allowScripts": {
+    "better-sqlite3@13.0.3": true,
+    "esbuild@0.28.2": true
   }
 }
