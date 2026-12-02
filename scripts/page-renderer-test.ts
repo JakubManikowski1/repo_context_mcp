@@ -283,7 +283,11 @@ const persistentFakeBrowser = {
 };
 
 const persistentFakeLaunch =
-  (async () => {
+  (async (options?: Parameters<typeof chromium.launch>[0]) => {
+    assert.equal(
+      options?.chromiumSandbox,
+      process.platform === "linux",
+    );
     persistentLaunchCount +=
       1;
 

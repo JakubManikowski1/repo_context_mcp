@@ -363,6 +363,8 @@ async function startPageRenderBrowserState(
         executablePath,
         headless:
           true,
+        chromiumSandbox:
+          process.platform === "linux",
       });
   } catch {
     throw new PageRenderBrowserError(
