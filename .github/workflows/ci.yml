@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  validation_matrix:
     name: Validate Node.js ${{ matrix.node }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -52,3 +52,16 @@ jobs:
 
       - name: Security audit
         run: npm audit --audit-level=low
+
+  validate:
+    name: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    needs: validation_matrix
+    if: ${{ always() }}
+
+    steps:
+      - name: Require all validations to pass
+        env:
+          MATRIX_RESULT: ${{ needs.validation_matrix.result }}
+        run: test "$MATRIX_RESULT" = "success"
